@@ -13,9 +13,8 @@ CHANNEL_ID = int(os.environ["DISCORD_CHANNEL_ID"])
 
 # This feed explicitly labels Ekadashi dates as Sri Vaishnava (Ramanuja tradition).
 # It is calculated for Hyderabad; do not treat its Parana times as all-India timings.
-CALENDAR_FEED = os.getenv(
-    "EKADASHI_ICS_URL",
-    "https://pujadeep.com/calendar/hyderabad-in-srivaishnava.ics",
+CALENDAR_FEED = os.getenv("EKADASHI_ICS_URL") or (
+    "https://pujadeep.com/calendar/hyderabad-in-srivaishnava.ics"
 )
 CALENDAR_FEED_SOURCE = "PujaDeep — Sri Vaishnava (Ramanuja tradition) calendar feed"
 
