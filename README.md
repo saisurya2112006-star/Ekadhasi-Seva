@@ -1,38 +1,37 @@
 # Sri Ekadashi Seva
 
-A small Discord automation project for Sri Vaishnava Ekadashi reminders.
+A Discord automation project for Sri Vaishnava Ekadashi reminders.
+
+## Automatic calendar
+
+The bot reads the Sri Vaishnava (Ramanuja tradition) ICS feed from PujaDeep:
+\`https://pujadeep.com/calendar/hyderabad-in-srivaishnava.ics\`
+
+This feed is **calculated for Hyderabad**. Its Parana times must not be presented as universal timings for all of India. The bot displays only the time range (no city name) when the feed supplies a Parana range. If no range is supplied, it skips the Parana message rather than inventing one.
+
+You can override the feed by setting the GitHub Actions variable \`EKADASHI_ICS_URL\` to another city-specific Sri Vaishnava feed URL. Choose the city/region followed by your temple or Acharya's guidance.
+
+## English Kathas
+
+Add stories to \`kathas.json\`. Each entry must have:
+- \`story\`: complete English story
+- \`source\`: specific text/source reference
+
+The bot will not publish an empty or unsourced Katha. It includes the word count and splits long messages into consecutive parts below Discord's 2,000-character limit.
 
 ## GitHub Actions secrets
 
-Add these under **Settings → Secrets and variables → Actions**:
+Under **Settings → Secrets and variables → Actions**, add:
+- \`DISCORD_TOKEN\`: bot token (never commit or share it).
+- \`DISCORD_CHANNEL_ID\`: announcement channel ID.
 
-- `DISCORD_TOKEN`: the bot token (never commit or share it).
-- `DISCORD_CHANNEL_ID`: ID of the Discord text channel where announcements should be posted.
+Optional variable:
+- \`EKADASHI_ICS_URL\`: alternate city-specific Sri Vaishnava ICS feed.
 
 ## Discord permissions
 
-Invite the bot to your server with **View Channel**, **Send Messages**, **Read Message History**, and **Embed Links** permissions. The bot does not need Administrator permission.
-
-## Calendar data
-
-Edit `calendar.json` and add only dates and Parana timings verified against a trusted Sri Vaishnava Panchangam for the relevant location. Do not assume one city's sunrise or Parana time applies across India. The bot deliberately sends no observance posts while the events list is empty.
-
-Each event uses this structure:
-
-```json
-{
-  "id": "unique-event-id",
-  "name": "Ekadashi name",
-  "ekadashi_date": "YYYY-MM-DD",
-  "dwadashi_date": "YYYY-MM-DD",
-  "significance": "Short verified note",
-  "katha": "Katha text with source attribution",
-  "parana_by_region": {
-    "Region or city": "Verified local Parana window with source"
-  }
-}
-```
+Invite the bot with **View Channel**, **Send Messages**, and **Read Message History**. It does not need Administrator permission.
 
 ## Schedule
 
-GitHub Actions checks daily at 6:00 AM IST and 6:30 PM IST. Use **Actions → Sri Ekadashi Seva → Run workflow** to test manually. A hidden marker in recent channel history prevents duplicate posts.
+GitHub Actions runs daily at 3:00 AM, 6:00 AM, and 6:00 PM IST. A hidden event marker prevents duplicate announcements.
