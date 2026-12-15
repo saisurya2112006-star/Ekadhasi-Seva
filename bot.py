@@ -137,6 +137,20 @@ def split_message(message, limit=1900):
     return chunks or [message]
 
 
+def find_katha(event):
+    requested = (event.get("katha_key") or event.get("name") or "").lower()
+    normal = lambda value: re.sub(r"[^a-z0-9]+", "", value.lower())
+    if requested in kathas:
+        return kathas[requested]
+    for title, story in kathas.items():
+        if title.startswith("_"):
+            continue
+        key = normal(title)
+        if key and (key in normal(requested) or normal(requested) in key):
+            return story
+    return {}
+
+
 def build_posts(events):
     posts = []
     for event in events:
@@ -156,7 +170,7 @@ def build_posts(events):
             posts.append((event_id, "eve", text))
 
         if today == ekadashi and now.hour < 12:
-            story = kathas.get(event.get("katha_key", name), {})
+            story = find_katha(event)
             body = story.get("story", "").strip()
             source = story.get("source", "").strip()
             if body and source:
