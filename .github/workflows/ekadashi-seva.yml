@@ -9,12 +9,6 @@ on:
     # 6:00 PM IST (previous-day reminder)
     - cron: "30 12 * * *"
   workflow_dispatch:
-    inputs:
-      test_message:
-        description: "Send a one-time test message to the configured Discord channel"
-        required: false
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -43,5 +37,6 @@ jobs:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
           DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
           EKADASHI_ICS_URL: ${{ vars.EKADASHI_ICS_URL }}
-          TEST_MESSAGE: ${{ inputs.test_message }}
+          # Manual Run workflow sends a test; scheduled runs perform calendar checks.
+          TEST_MESSAGE: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
         run: python bot.py
