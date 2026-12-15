@@ -8,13 +8,15 @@ import discord
 IST = ZoneInfo("Asia/Kolkata")
 TOKEN = os.environ["DISCORD_TOKEN"]
 CHANNEL_ID = int(os.environ["DISCORD_CHANNEL_ID"])
-CALENDAR_FILE = "calendar.json"
 
-with open(CALENDAR_FILE, "r", encoding="utf-8") as f:
+with open("calendar.json", "r", encoding="utf-8") as f:
     calendar = json.load(f)
 
-today = datetime.now(IST).date()
+if calendar.get("tradition") != "Ramanuja Sampradaya (general)":
+    raise RuntimeError("Refusing to post: calendar is not marked for the required Sri Ramanuja Sampradaya.")
+
 now = datetime.now(IST)
+today = now.date()
 client = discord.Client(intents=discord.Intents.none())
 
 
@@ -29,54 +31,57 @@ def build_posts():
         dwadashi = parse_date(event["dwadashi_date"])
         event_id = event["id"]
         name = event["name"]
-        katha = event.get("katha", "")
-        significance = event.get("significance", "")
 
+        # Previous evening reminder: one message, after 6 PM IST.
         if today == ekadashi - timedelta(days=1) and now.hour >= 18:
             text = (
                 f"🌸 **Sri Ekadashi Seva — Tomorrow: {name}**\n\n"
-                "Tomorrow is an Ekadashi observance day according to the "
-                "calendar entry maintained for this bot. Please follow your "
-                "family or Sri Vaishnava acharya's guidance for the precise "
-                "observance.\n\n"
-                "🪷 *Sriman Narayana Tiruvadigale Sharanam!*"
+                "Tomorrow is Ekadashi according to the Sri Ramanuja "
+                "Sampradaya observance calendar used by this seva. "
+                "Please follow your acharya's guidance for vrata and "
+                "food observances.\n\n"
+                "*Sriman Narayana Tiruvadigale Sharanam!*"
             )
             posts.append((event_id, "eve", text))
 
+        # Ekadashi-day story: morning message.
         if today == ekadashi and now.hour < 12:
-            text = (
-                f"🙏 **Sri Ekadashi Seva — {name}**\n\n"
-                "Today is Ekadashi. May this day be spent in remembrance "
-                "of Sriman Narayana, nama-sankirtana, parayana and kainkaryam, "
-                "according to one's health and sampradaya practice.\n"
-            )
-            if significance:
-                text += f"\n**Significance**\n{significance}\n"
-            if katha:
-                text += f"\n**Ekadashi Katha**\n{katha}\n"
-            text += "\n*Śrīmate Rāmānujāya Namaḥ!*"
-            posts.append((event_id, "day", text))
+            katha = event.get("katha", "").strip()
+            source = event.get("katha_source", "").strip()
+            if katha and source:
+                text = (
+                    f"🙏 **Sri Ekadashi Seva — {name}**\n\n"
+                    f"**Ekadashi Katha**\n{katha}\n\n"
+                    f"**Source:** {source}\n\n"
+                    "*Śrīmate Rāmānujāya Namaḥ!*"
+                )
+                posts.append((event_id, "katha", text))
 
-        if today == dwadashi and now.hour < 12:
+        # Dwadashi Parana reminder: scheduled for 3 AM IST.
+        # This announces the correct local Parana window; 3 AM is NOT
+        # being presented as the time to break the fast.
+        if today == dwadashi and now.hour == 3:
             regional = event.get("parana_by_region", {})
-            text = (
-                f"🌿 **Dwadashi Parana — {name}**\n\n"
-                "Please observe Parana within the Dwadashi Parana period "
-                "applicable to your location, as confirmed by your trusted "
-                "Sri Vaishnava Panchangam or local temple."
-            )
-            if regional:
-                text += "\n\n**Regional Parana details**\n"
+            source = event.get("parana_source", "").strip()
+            if regional and source:
+                text = (
+                    f"🌿 **Sri Dwadashi Parana — {name}**\n\n"
+                    "Please break the fast only within the applicable "
+                    "Dwadashi Parana window for your location, following "
+                    "the Sri Ramanuja Sampradaya calendar. **3:00 AM is "
+                    "the reminder time, not a universal Parana time.**\n\n"
+                    "**Verified regional Parana windows (IST)**\n"
+                )
                 for region, timing in regional.items():
                     text += f"• **{region}:** {timing}\n"
+                text += f"\n**Calendar source:** {source}"
+                text += "\n\n*Sriman Narayana Tiruvadigale Sharanam!*"
+                posts.append((event_id, "parana", text))
             else:
-                text += (
-                    "\n\nParana timings have not yet been verified and "
-                    "published for this observance. Please consult your "
-                    "local Sri Vaishnava Panchangam."
+                print(
+                    f"Skipping Parana post for {event_id}: "
+                    "regional windows or source not verified."
                 )
-            text += "\n\n*Sriman Narayana Tiruvadigale Sharanam!*"
-            posts.append((event_id, "parana", text))
     return posts
 
 
@@ -86,6 +91,7 @@ async def on_ready():
         channel = await client.fetch_channel(CHANNEL_ID)
         recent = [m async for m in channel.history(limit=100)]
         recent_content = "\n".join(m.content for m in recent)
+
         for event_id, stage, message in build_posts():
             marker = f"ekadashi-seva:{event_id}:{stage}"
             if marker in recent_content:
