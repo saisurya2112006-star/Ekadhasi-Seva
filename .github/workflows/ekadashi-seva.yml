@@ -2,9 +2,12 @@ name: Sri Ekadashi Seva
 
 on:
   schedule:
-    # 6:00 AM IST and 6:30 PM IST
+    # 3:00 AM IST (Dwadashi Parana reminder)
+    - cron: "30 21 * * *"
+    # 6:00 AM IST (Ekadashi Katha)
     - cron: "30 0 * * *"
-    - cron: "0 13 * * *"
+    # 6:00 PM IST (previous-day reminder)
+    - cron: "30 12 * * *"
   workflow_dispatch:
 
 permissions:
