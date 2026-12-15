@@ -36,4 +36,5 @@ jobs:
         env:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
           DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
+          EKADASHI_ICS_URL: ${{ vars.EKADASHI_ICS_URL }}
         run: python bot.py
