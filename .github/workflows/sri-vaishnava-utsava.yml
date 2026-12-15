@@ -1,0 +1,38 @@
+name: Sri Vaishnava Utsava Seva
+
+on:
+  schedule:
+    # 6:00 AM IST — festival-day announcement
+    - cron: "30 0 * * *"
+    # 6:00 PM IST — previous-day reminder
+    - cron: "30 12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sri-vaishnava-utsava-seva
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run festival announcements
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
+          TEST_MESSAGE: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
+        run: python festival_bot.py
