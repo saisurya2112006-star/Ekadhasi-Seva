@@ -1,5 +1,97 @@
 {
-  "_instructions": "English retellings are written in our own words. Each entry must have a traceable source. The bot publishes only entries with both story and source.",
+  "_instructions": "English devotional retellings, not verbatim translations. Sources cite Padma Purana, Uttara Khanda chapter numbers; chapter numbering and some names vary by edition. A few entries are concise chapter summaries rather than independent narrative tales. These are not a substitute for an Acharya’s guidance.",
+  "Saphala Ekadashi": {
+    "story": "Prince Lumpaka was sent away from his father’s kingdom because of his harmful conduct. Living in the forest, he unknowingly passed an Ekadashi day with little food and stayed awake through the night. The Purana describes how this observance became the beginning of his transformation and return to a righteous life. The account teaches that Sri Hari’s grace can help a person turn away from wrongdoing.",
+    "source": "Padma Purana, Uttara Khanda, Chapter 40."
+  },
+  "Putrada Ekadashi (Paush)": {
+    "story": "King Suketuman and Queen Shaibya were sorrowful because they had no child. In the forest, the king met sages who taught him the Putrada Ekadashi vrata. He observed it with devotion to Lord Vishnu, and the royal couple received the blessing of a son. The story encourages prayer, humility and the responsible raising of children in dharma.",
+    "source": "Padma Purana, Uttara Khanda, Chapter 41."
+  },
+  "Shattila Ekadashi": {
+    "story": "Lord Krishna explains to Sage Dalbhya the importance of sesame seeds in the Shattila observance. The account teaches that worship and austerity should be joined with charity, especially giving food to those in need. Sesame is used in traditional acts of worship, bathing and donation. The lesson is that devotion should make the heart generous and compassionate.",
+    "source": "Padma Purana, Uttara Khanda, Chapter 42."
+  },
+  "Jaya Ekadashi": {
+    "story": "The Gandharva Malyavan and the celestial dancer Pushpavati incurred Indra’s displeasure and were made to live in a difficult condition on earth. During their hardship, they unknowingly observed Jaya Ekadashi by remaining without food and awake through the night. By the merit of the observance, they were released from the curse. The story praises remembrance of Lord Vishnu and the purifying power of the vrata.",
+    "source": "Padma Purana, Uttara Khanda, Chapter 43."
+  },
+  "Vijaya Ekadashi": {
+    "story": "Before the campaign to Lanka, Sri Rama faced the challenge of crossing the ocean with the vanara army. Sage advice led Him to observe Vijaya Ekadashi with devotion to Lord Vishnu. The account teaches that a righteous undertaking should be approached with prayer, courage, discipline and trust in divine guidance.",
+    "source": "Padma Purana, Uttara Khanda, Chapter 44."
+  },
+  "Amalaki Ekadashi": {
+    "story": "King Chitrasena and his people observed Amalaki Ekadashi with worship and devotion. The amalaki tree was honoured, and devotees spent the day hearing the glories of Lord Vishnu. The account also describes a hunter who received spiritual benefit after unknowingly joining the observance. It reminds devotees that sacred remembrance and the Lord’s grace are not limited by social status.",
+    "source": "Padma Purana, Uttara Khanda, Chapter 45."
+  },
+  "Papamochani Ekadashi": {
+    "story": "Sage Medhavi was absorbed in spiritual practice when the celestial dancer Manjughosha came to the forest. He became distracted and later realised that much time had passed. In anger he cursed her, but eventually advised her to observe Papamochani Ekadashi for release. The account teaches repentance, self-control and the possibility of returning to the path of dharma through devotion to Sri Hari.",
+    "source": "Padma Purana, Uttara Khanda, Chapter 46."
+  },
+  "Kamada Ekadashi": {
+    "story": "The Gandharva Lalit was cursed and transformed into a terrible form. His wife Lalita sought help from a sage, who advised her to observe Kamada Ekadashi and dedicate the merit to her husband. She followed the instruction with faith, and Lalit was freed from the curse. The story honours steadfast devotion, prayer and the hope of divine grace.",
+    "source": "Padma Purana, Uttara Khanda, Chapter 47."
+  },
+  "Varuthini Ekadashi": {
+    "story": "Sri Krishna teaches Yudhishthira the greatness of Varuthini Ekadashi and the protection it offers to those who practise restraint and righteousness. The account praises charity, truthfulness, compassion and turning away from harmful conduct. Its central lesson is that vrata should transform daily behaviour and deepen devotion to Lord Vishnu.",
+    "source": "Padma Purana, Uttara Khanda, Chapter 48."
+  },
+  "Mohini Ekadashi": {
+    "story": "Sri Krishna explains the sacred observance of Mohini Ekadashi and its power to help a person leave behind a life of error. The account describes the guidance of a sage and the spiritual change that follows sincere observance. Its lesson is that no one should lose hope: with repentance, discipline and devotion, one can return to dharma.",
+    "source": "Padma Purana, Uttara Khanda, Chapter 49."
+  },
+  "Apara Ekadashi": {
+    "story": "Sri Krishna describes Apara Ekadashi as a vrata of great spiritual merit. The teaching urges devotees to acknowledge past mistakes, abandon harmful actions, practise charity and worship Lord Vishnu with sincerity. The story’s message is not to excuse wrongdoing, but to seek purification and make a genuine change in conduct.",
+    "source": "Padma Purana, Uttara Khanda, Chapter 50."
+  },
+  "Nirjala Ekadashi": {
+    "story": "Bhima found it difficult to observe the regular Ekadashi fasts because of his strong appetite. He approached Sage Vyasa, who explained the special Nirjala observance and its discipline. Bhima accepted the instruction. This is why the day is popularly associated with Bhimaseni Ekadashi. The account teaches the importance of sincere effort and following proper spiritual guidance; people should not attempt a waterless fast if it is unsafe for their health.",
+    "source": "Padma Purana, Uttara Khanda, Chapter 51; Bhima tradition also appears in later Vaishnava vrata literature."
+  },
+  "Yogini Ekadashi": {
+    "story": "Hemamali, the gardener of Kuvera, neglected his duty and was cursed to suffer in a difficult condition. After meeting a sage, he was instructed to observe Yogini Ekadashi. He followed the vrata with devotion and was released from his suffering. The account teaches responsibility, repentance and returning to worship with humility.",
+    "source": "Padma Purana, Uttara Khanda, Chapter 52."
+  },
+  "Devshayani Ekadashi": {
+    "story": "King Mandhata’s kingdom suffered a severe drought. Seeking help for his people, he approached sages, who advised him to observe the Ekadashi vrata with devotion to Lord Vishnu. The king followed their guidance, and the people were relieved. The account reminds rulers and devotees to care for the welfare of others and seek the Lord’s grace without resorting to injustice.",
+    "source": "Padma Purana, Uttara Khanda, Chapter 53."
+  },
+  "Kamika Ekadashi": {
+    "story": "The Kamika Ekadashi account glorifies worship of Lord Vishnu with tulasi, lamps and sincere remembrance. It teaches that a simple offering made with devotion is dear to the Lord. The emphasis is on a pure heart, service, restraint and hearing the sacred accounts of Sri Hari rather than outward display.",
+    "source": "Padma Purana, Uttara Khanda, Chapter 54."
+  },
+  "Putrada Ekadashi (Shravana)": {
+    "story": "The Shravana bright-fortnight Putrada Ekadashi is a day of prayer to Lord Vishnu for the protection and welfare of children. Its traditional account encourages families to seek divine grace and remember that children should be raised with dharma, compassion and devotion. The vrata is observed with humility and prayer.",
+    "source": "Padma Purana, Uttara Khanda, Chapter 55."
+  },
+  "Aja Ekadashi": {
+    "story": "King Harishchandra, famed for truthfulness, endured great hardship and separation from his family. Sage Gautama advised him to observe Aja Ekadashi with devotion. Through the Lord’s grace, the king’s suffering came to an end and his family was restored. The account honours truth, endurance and faith in Sri Hari during difficult times.",
+    "source": "Padma Purana, Uttara Khanda, Chapter 56."
+  },
+  "Padma Ekadashi": {
+    "story": "King Mandhata’s people suffered from a prolonged drought. Sage Angiras advised the king to observe Padma Ekadashi rather than act unjustly against anyone. The king and his subjects worshipped Lord Vishnu with devotion, and rain returned to the kingdom. The story teaches compassion, righteous leadership and prayer for the welfare of all.",
+    "source": "Padma Purana, Uttara Khanda, Chapter 57."
+  },
+  "Indira Ekadashi": {
+    "story": "Sage Narada informed King Indrasena that his father was suffering in the realm of the ancestors. The king asked how he could help, and Narada advised him to observe Indira Ekadashi and dedicate its merit to his father. The king followed the instruction with faith, and his father was released from suffering. The story encourages remembrance and prayer for departed ancestors.",
+    "source": "Padma Purana, Uttara Khanda, Chapter 58."
+  },
+  "Papankusha Ekadashi": {
+    "story": "The Papankusha Ekadashi account praises worship of Lord Padmanabha and the power of turning away from harmful actions. It urges devotees to practise restraint, charity and sincere remembrance of Sri Hari. Its lesson is that repentance should lead to a better life and that the Lord’s compassion is a refuge for those who seek Him.",
+    "source": "Padma Purana, Uttara Khanda, Chapter 59."
+  },
+  "Rama Ekadashi": {
+    "story": "Sri Krishna explains Rama Ekadashi to Yudhishthira and praises its observance as a means of seeking Lord Vishnu’s grace. The account encourages humility, devotion and steadfastness through uncertainty. Devotees are reminded to dedicate their actions to Sri Hari and to practise compassion and truthfulness in daily life.",
+    "source": "Padma Purana, Uttara Khanda, Chapter 60."
+  },
+  "Prabodhini Ekadashi": {
+    "story": "Prabodhini Ekadashi is associated with the traditional awakening of Lord Vishnu after the four-month period of divine rest. The Purana praises worship of the Lord on this day. Devotees celebrate with lamps, tulasi worship, prayer and hearing the glories of Sri Hari. The observance also invites each devotee to awaken greater attention, truthfulness and compassion in their own life.",
+    "source": "Padma Purana, Uttara Khanda, Chapter 61."
+  },
+  "Kamala Ekadashi": {
+    "story": "Kamala Ekadashi belongs to the additional lunar month. Its account describes a humble devotee who receives instruction about the vrata and observes it with faith. The story teaches that devotion is not measured by wealth or status: a sincere heart and humble service are precious to Lord Vishnu.",
+    "source": "Padma Purana, Uttara Khanda, Chapter 62."
+  },
   "Mokshada Ekadashi": {
     "story": "In the bright fortnight of the month of Margashirsha, Lord Krishna describes Mokshada Ekadashi to King Yudhishthira. Mokshada means “the giver of liberation.” The Lord explains that this sacred day is devoted to worshipping Sri Vishnu as Damodara, with devotion, tulasi, lamps and prayers.\n\nLong ago, King Vaikhanasa ruled the beautiful city of Champaka. He cared for his people with affection and justice. One night, he had a troubling dream: he saw his father suffering in a painful state and heard his ancestors pleading for help. The king awoke distressed. Even the comforts of his kingdom could not bring him peace.\n\nThe learned brahmins in his court advised him to seek the guidance of Sage Parvata, who was renowned for his spiritual wisdom. The king approached the sage with humility and explained the dream. After deep meditation, Sage Parvata revealed that the king’s father had committed a serious wrong during his lifetime and was now suffering as a consequence.\n\nThe king asked how he could help his father. Sage Parvata advised him to observe Mokshada Ekadashi with devotion and dedicate the spiritual merit of the vrata to his father. The sage assured him that this would bring relief to his father and ancestors.\n\nKing Vaikhanasa returned to his kingdom and observed the Ekadashi vrata with his family and people, worshipping Lord Sri Hari. He then offered the merit of the observance for the welfare of his father. According to the Purana, the father was freed from suffering, blessed his son, and ascended to a higher state.\n\nThrough this account, Lord Krishna teaches the greatness of devotion to Sri Hari and the sacred merit associated with Mokshada Ekadashi. The story reminds devotees to approach the Lord with faith, humility and compassion, and to pray for the welfare of their ancestors.",
     "source": "Padma Purana, Uttara Khanda, Chapter 39, “The Importance of Mokshada Ekadashi” (English retelling in our own words; chapter numbering may vary by edition)."
