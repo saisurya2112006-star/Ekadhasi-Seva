@@ -206,6 +206,19 @@ def build_posts(events):
 async def on_ready():
     try:
         channel = await client.fetch_channel(CHANNEL_ID)
+
+        # A manual workflow_dispatch test proves the bot can send to the configured channel.
+        if os.getenv("TEST_MESSAGE", "").lower() == "true":
+            await channel.send(
+                "🙏 **Sri Ekadashi Seva — Test Message**\\n\\n"
+                "The bot is connected and can send messages to this channel. "
+                "Regular Ekadashi reminders, Katha, and Dwadashi Parana posts "
+                "will continue on their scheduled dates.\\n\\n"
+                "*Śrīmate Rāmānujāya Namaḥ!*"
+            )
+            print(f"Test message sent to channel {CHANNEL_ID}.")
+            return
+
         recent = [m async for m in channel.history(limit=100)]
         recent_content = "\n".join(m.content for m in recent)
 
