@@ -178,7 +178,7 @@ def build_posts(events):
             )
             posts.append((event_id, "eve", text))
 
-        if today == ekadashi and now.hour < 12:
+        if today == ekadashi and 6 <= now.hour < 12:
             story = find_katha(event)
             body = story.get("story", "").strip()
             source = story.get("source", "").strip()
