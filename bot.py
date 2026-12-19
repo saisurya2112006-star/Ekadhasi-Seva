@@ -33,6 +33,9 @@ CALENDAR_SOURCES = [
     {"kind": "srirangam_hrce",
      "url": "https://uat.hrce.tn.gov.in/eservices/registration_serviceinfo.php?tid=25700",
      "name": "Sri Ranganathaswamy Temple, Srirangam — HR&CE event notice", "priority": 3},
+    {"kind": "triplicane_hrce",
+     "url": "https://uat.hrce.tn.gov.in/eservices/registration_serviceinfo.php?tid=5",
+     "name": "Sri Parthasarathy Swamy Temple, Triplicane — HR&CE event notice", "priority": 4},
 ]
 
 MONTH_NUMBERS = {
@@ -188,17 +191,18 @@ def fetch_sangha_events(today):
     return events
 
 
-def fetch_srirangam_hrce_events(today):
-    content = "\n".join(html_lines(CALENDAR_SOURCES[2]["url"]))
+def fetch_hrce_temple_events(today, source_index):
+    source = CALENDAR_SOURCES[source_index]
+    content = "\\n".join(html_lines(source["url"]))
     pattern = re.compile(
-        r"Vaikunda\s+Ekadasi\s+([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})",
+        r"Vaikun(?:ta|da)\\s+Ekadasi(?:\\s+Paramapada Vasal Opening)?\\s+([A-Za-z]+)\\s+(\\d{1,2}),?\\s+(\\d{4})",
         re.IGNORECASE,
     )
     events = []
     for match in pattern.finditer(content):
         event_date = date(int(match.group(3)), MONTH_NUMBERS[match.group(1).lower()], int(match.group(2)))
         if today - timedelta(days=2) <= event_date <= today + timedelta(days=400):
-            events.append(make_calendar_event(event_date, "Vaikunta Ekadashi", CALENDAR_SOURCES[2]["name"], 3))
+            events.append(make_calendar_event(event_date, "Vaikunta Ekadashi", source["name"], source["priority"]))
     return events
 
 
@@ -216,7 +220,8 @@ def fetch_all_calendar_events():
     for fetcher, label in (
         (fetch_andavan_events, "Srimad Andavan Ashramam"),
         (fetch_sangha_events, "Karnataka Rajya Srivaishnava Sangha"),
-        (fetch_srirangam_hrce_events, "Srirangam HR&CE"),
+        (lambda current: fetch_hrce_temple_events(current, 2), "Srirangam HR&CE"),
+        (lambda current: fetch_hrce_temple_events(current, 3), "Triplicane HR&CE"),
     ):
         try:
             found = fetcher(today)
@@ -402,8 +407,7 @@ async def on_ready():
 
         if not events:
             raise RuntimeError(
-                f"Calendar feed returned zero Ekadashi events ({CALENDAR_FEED}). "
-                "Check the feed or add a reviewed event to calendar.json."
+                "No Ekadashi events were available from remote sources or calendar.json."
             )
 
         print(f"Loaded {len(events)} unique Sri Vaishnava Ekadashi event(s).")
