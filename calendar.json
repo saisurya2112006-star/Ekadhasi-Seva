@@ -2,7 +2,7 @@
   "calendar_name": "Sri Vaishnava observance calendar",
   "tradition": "Ramanuja Sampradaya (general)",
   "timezone": "Asia/Kolkata",
-  "coverage": "Hyderabad feed; local reviewed event overrides are used as a fallback. Parana timings must be verified for the devotee's location.",
+  "coverage": "Multiple independent sources: PujaDeep Sri Vaishnava ICS, Srimad Andavan Ashramam SriVaishnava Calendar, Karnataka Rajya Srivaishnava Sangha festival calendar, and Tamil Nadu HR&CE event notices for Srirangam and Triplicane. Each source is fetched independently; a failure does not block the others. Reviewed local event overrides remain the final fallback. Parana timings are used only when explicitly supplied by a trusted feed or reviewed local entry.",
   "events": [
     {
       "id": "2026-12-20-mokshada-vaikuntha-ekadashi",
@@ -11,6 +11,38 @@
       "dwadashi_date": "2026-12-21",
       "katha_key": "Mokshada Ekadashi",
       "description": "Reviewed Sri Vaishnava observance for 20 December 2026. Do not infer Parana timing from this entry."
+    }
+  ],
+  "sources": [
+    {
+      "name": "PujaDeep Sri Vaishnava (Ramanuja tradition) ICS",
+      "type": "ICS",
+      "url": "https://pujadeep.com/calendar/hyderabad-in-srivaishnava.ics",
+      "priority": 0
+    },
+    {
+      "name": "Srimad Andavan Ashramam SriVaishnava Calendar",
+      "type": "HTML monthly highlights and Panchangam links",
+      "url": "https://www.andavan.org/srivaishnavacalendar/",
+      "priority": 1
+    },
+    {
+      "name": "Karnataka Rajya Srivaishnava Sangha Festival Calendar",
+      "type": "HTML upcoming festival dates",
+      "url": "https://srivaishnava.net/",
+      "priority": 2
+    },
+    {
+      "name": "Sri Ranganathaswamy Temple, Srirangam (Tamil Nadu HR&CE)",
+      "type": "Temple event notice",
+      "url": "https://uat.hrce.tn.gov.in/eservices/registration_serviceinfo.php?tid=25700",
+      "priority": 3
+    },
+    {
+      "name": "Sri Parthasarathy Swamy Temple, Triplicane (Tamil Nadu HR&CE)",
+      "type": "Temple event notice",
+      "url": "https://uat.hrce.tn.gov.in/eservices/registration_serviceinfo.php?tid=5",
+      "priority": 4
     }
   ]
 }
