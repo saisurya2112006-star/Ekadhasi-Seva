@@ -225,9 +225,18 @@ async def on_ready():
         try:
             events = load_events()
         except Exception as exc:
-            print(f"Calendar feed unavailable; no live dates loaded: {exc}")
-            events = calendar.get("events", [])
+            raise RuntimeError(
+                f"Calendar feed failed ({CALENDAR_FEED}). Refusing to report a successful run "
+                f"with no verified live calendar: {exc}"
+            ) from exc
 
+        if not events:
+            raise RuntimeError(
+                f"Calendar feed returned zero Ekadashi events ({CALENDAR_FEED}). "
+                "Check the feed or add a reviewed event to calendar.json."
+            )
+
+        print(f"Loaded {len(events)} Ekadashi event(s) from the Sri Vaishnava calendar.")
         for event_id, stage, message in build_posts(events):
             marker = f"ekadashi-seva:{event_id}:{stage}"
             if marker in recent_content:
