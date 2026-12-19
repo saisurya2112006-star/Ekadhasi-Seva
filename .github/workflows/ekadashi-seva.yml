@@ -1,6 +1,11 @@
 name: Sri Ekadashi Seva
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/ekadashi-seva.yml"
   schedule:
     # 3:00 AM IST (Dwadashi Parana reminder)
     - cron: "30 21 * * *"
@@ -37,6 +42,6 @@ jobs:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
           DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
           EKADASHI_ICS_URL: ${{ vars.EKADASHI_ICS_URL }}
-          # Manual runs perform the same calendar check as scheduled runs.
+          # Manual and push-triggered runs perform the real calendar check.
           TEST_MESSAGE: 'false'
         run: python bot.py
