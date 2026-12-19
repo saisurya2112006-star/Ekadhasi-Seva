@@ -338,7 +338,7 @@ def build_posts(events):
             text = (
                 f"🌸 **Sri Ekadashi Seva — Tomorrow: {name}**\n\n"
                 "Tomorrow is Ekadashi according to the Sri Vaishnava "
-                "(Ramanuja tradition) calendar feed. Please follow your "
+                "(Ramanuja tradition) calendar sources. Please follow your "
                 "Acharya's guidance for vrata and food observances.\n\n"
                 "*Sriman Narayana Tiruvadigale Sharanam!*"
             )
@@ -366,7 +366,7 @@ def build_posts(events):
                     f"🌿 **Sri Dwadashi Parana — {name}**\n\n"
                     f"**Parana window: {window}**\n\n"
                     "This is the Parana window from the configured "
-                    "Sri Vaishnava calendar feed. Please follow your "
+                    "Sri Vaishnava calendar sources. Please follow your "
                     "Acharya's guidance. The 3:00 AM message is only "
                     "a reminder; it is not the time to break the fast.\n\n"
                     "*Sriman Narayana Tiruvadigale Sharanam!*"
