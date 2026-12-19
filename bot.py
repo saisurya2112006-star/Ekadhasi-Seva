@@ -92,8 +92,13 @@ def extract_parana_window(description):
 
 
 def load_events():
-    # The live feed supplies observance dates; local JSON supplies reviewed overrides.
-    events = fetch_feed_events()
+    # Prefer the live feed, but retain reviewed local dates if the provider is unavailable.
+    try:
+        events = fetch_feed_events()
+    except Exception as exc:
+        events = []
+        print(f"WARNING: calendar feed unavailable; using reviewed local events only: {exc}")
+
     overrides = {e.get("ekadashi_date"): e for e in calendar.get("events", [])}
     merged = []
     for event in events:
@@ -110,6 +115,10 @@ def load_events():
         e for e in calendar.get("events", [])
         if e.get("ekadashi_date") not in feed_dates
     )
+    if not merged:
+        raise RuntimeError(
+            f"No Ekadashi events were loaded from the live feed or reviewed local calendar ({CALENDAR_FEED})."
+        )
     return merged
 
 
