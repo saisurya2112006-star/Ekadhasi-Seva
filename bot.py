@@ -17,11 +17,8 @@ CHANNEL_ID = int(os.environ["DISCORD_CHANNEL_ID"])
 CITY_ICS_FEEDS = {
     "Hyderabad": "https://pujadeep.com/calendar/hyderabad-in-srivaishnava.ics",
     "Visakhapatnam": "https://pujadeep.com/calendar/visakhapatnam-in-srivaishnava.ics",
-    "Vijayawada": "https://pujadeep.com/calendar/vijayawada-in-srivaishnava.ics",
     "Bengaluru": "https://pujadeep.com/calendar/bengaluru-srivaishnava.ics",
     "Chennai": "https://pujadeep.com/calendar/chennai-in-srivaishnava.ics",
-    "Mumbai": "https://pujadeep.com/calendar/mumbai-in-srivaishnava.ics",
-    "New Delhi": "https://pujadeep.com/calendar/new-delhi-in-srivaishnava.ics",
     "Ahmedabad": "https://pujadeep.com/calendar/ahmedabad-srivaishnava.ics",
 }
 if os.getenv("EKADASHI_ICS_URL", "").strip():
