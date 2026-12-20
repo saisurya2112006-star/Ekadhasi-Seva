@@ -22,7 +22,7 @@ CITY_ICS_FEEDS = {
     "Chennai": "https://pujadeep.com/calendar/chennai-in-srivaishnava.ics",
     "Mumbai": "https://pujadeep.com/calendar/mumbai-in-srivaishnava.ics",
     "New Delhi": "https://pujadeep.com/calendar/new-delhi-in-srivaishnava.ics",
-    "Kolkata": "https://pujadeep.com/calendar/kolkata-in-srivaishnava.ics",
+    "Ahmedabad": "https://pujadeep.com/calendar/ahmedabad-srivaishnava.ics",
 }
 if os.getenv("EKADASHI_ICS_URL", "").strip():
     CITY_ICS_FEEDS["Hyderabad"] = os.getenv("EKADASHI_ICS_URL").strip()
@@ -263,7 +263,7 @@ def fetch_all_calendar_events():
 
 def extract_parana_window(description):
     text = description or ""
-    clock = r"(?:0?[1-9]|1[0-2]):[0-5]\d\\s*(?:AM|PM)"
+    clock = r"(?:0?[1-9]|1[0-2]):[0-5]\d\s*(?:AM|PM)"
     patterns = [
         rf"(?i)parana[^0-9]{{0,100}}({clock})\\s*(?:-|–|—|to)\\s*({clock})",
         rf"(?i)({clock})\\s*(?:-|–|—|to)\\s*({clock})",
