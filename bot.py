@@ -14,16 +14,23 @@ CHANNEL_ID = int(os.environ["DISCORD_CHANNEL_ID"])
 
 # Independent Sri Vaishnava calendar sources. Each source is isolated so one
 # timeout, 403, or malformed response cannot stop the remaining sources.
-DEFAULT_ICS_FEED = "https://pujadeep.com/calendar/hyderabad-in-srivaishnava.ics"
-ICS_FEEDS = []
-for candidate in (
-    os.getenv("EKADASHI_ICS_URL", ""),
-    *os.getenv("EKADASHI_ICS_URLS", "").replace(",", ";").split(";"),
-    DEFAULT_ICS_FEED,
-):
-    candidate = candidate.strip()
-    if candidate and candidate not in ICS_FEEDS:
-        ICS_FEEDS.append(candidate)
+CITY_ICS_FEEDS = {
+    "Hyderabad": "https://pujadeep.com/calendar/hyderabad-in-srivaishnava.ics",
+    "Visakhapatnam": "https://pujadeep.com/calendar/visakhapatnam-in-srivaishnava.ics",
+    "Vijayawada": "https://pujadeep.com/calendar/vijayawada-in-srivaishnava.ics",
+    "Bengaluru": "https://pujadeep.com/calendar/bengaluru-srivaishnava.ics",
+    "Chennai": "https://pujadeep.com/calendar/chennai-in-srivaishnava.ics",
+    "Mumbai": "https://pujadeep.com/calendar/mumbai-in-srivaishnava.ics",
+    "New Delhi": "https://pujadeep.com/calendar/new-delhi-in-srivaishnava.ics",
+    "Kolkata": "https://pujadeep.com/calendar/kolkata-in-srivaishnava.ics",
+}
+if os.getenv("EKADASHI_ICS_URL", "").strip():
+    CITY_ICS_FEEDS["Hyderabad"] = os.getenv("EKADASHI_ICS_URL").strip()
+for item in os.getenv("EKADASHI_ICS_URLS", "").replace(",", ";").split(";"):
+    if "=" in item:
+        city, url = item.split("=", 1)
+        if city.strip() and url.strip():
+            CITY_ICS_FEEDS[city.strip()] = url.strip()
 
 CALENDAR_SOURCES = [
     {"kind": "andavan", "url": "https://www.andavan.org/srivaishnavacalendar/",
@@ -117,9 +124,9 @@ def make_calendar_event(event_date, name, source, priority, description=""):
     }
 
 
-def fetch_ics_events(url):
-    source = f"PujaDeep Sri Vaishnava ICS ({url})"
-    request = urllib.request.Request(url, headers={"User-Agent": "SriEkadashiSeva/1.1"})
+def fetch_ics_events(url, city):
+    source = f"PujaDeep Sri Vaishnava ICS — {city} ({url})"
+    request = urllib.request.Request(url, headers={"User-Agent": "SriEkadashiSeva/1.2"})
     with urllib.request.urlopen(request, timeout=18) as response:
         raw = response.read().decode("utf-8-sig")
     lines = unfold_ics(raw)
@@ -128,19 +135,37 @@ def fetch_ics_events(url):
         if line == "BEGIN:VEVENT":
             current = {}
         elif line == "END:VEVENT" and current is not None:
-            summary = current.get("SUMMARY", "")
-            description = current.get("DESCRIPTION", "")
-            if is_ekadashi_name(summary + " " + description):
-                match = re.search(r"(\d{8})", current.get("DTSTART", ""))
-                if match:
-                    event_date = datetime.strptime(match.group(1), "%Y%m%d").date()
+            summary = unescape_ics(current.get("SUMMARY", ""))
+            description = unescape_ics(current.get("DESCRIPTION", ""))
+            combined = f"{summary} {description}"
+            match = re.search(r"(\\d{8})", current.get("DTSTART", ""))
+            if match:
+                event_date = datetime.strptime(match.group(1), "%Y%m%d").date()
+                is_parana = bool(re.search(r"(?i)\\bparana\\b|break (?:the )?(?:fast|mokshada)", combined))
+                if is_parana and is_ekadashi_name(combined):
+                    name_match = re.search(
+                        r"(?i)((?:Mokshada|Vaikuntha|Vaikunta|Utpanna|Saphala|Jaya|Vijaya|Amalaki|Papamochani|Papankusha|Rama|Nirjala|Yogini|Devshayani|Kamika|Apara|Varuthini|Mohini|Putrada|Shattila)[^,;\\n]{0,45}?Ekadashi)",
+                        combined,
+                    )
+                    name = name_match.group(1).strip() if name_match else "Ekadashi"
+                    events.append({
+                        "id": f"{(event_date - timedelta(days=1)).isoformat()}-ekadashi",
+                        "name": name,
+                        "ekadashi_date": (event_date - timedelta(days=1)).isoformat(),
+                        "dwadashi_date": event_date.isoformat(),
+                        "description": combined,
+                        "feed_source": source,
+                        "source_priority": 0,
+                        "parana_city": city,
+                        "parana_window": extract_parana_window(combined),
+                    })
+                elif is_ekadashi_name(combined):
                     events.append(make_calendar_event(event_date, summary or "Ekadashi", source, 0, description))
             current = None
         elif current is not None and ":" in line:
             key, value = line.split(":", 1)
-            current[key.split(";", 1)[0]] = unescape_ics(value)
+            current[key.split(";", 1)[0]] = value
     return events
-
 
 def html_lines(url):
     parser = PlainTextHTML()
@@ -208,14 +233,14 @@ def fetch_hrce_temple_events(today, source_index):
 
 def fetch_all_calendar_events():
     events, failures = [], []
-    for url in ICS_FEEDS:
+    for city, url in CITY_ICS_FEEDS.items():
         try:
-            found = fetch_ics_events(url)
+            found = fetch_ics_events(url, city)
             events.extend(found)
-            print(f"Calendar source OK: PujaDeep ICS — {len(found)} event(s)")
+            print(f"Calendar source OK: PujaDeep Sri Vaishnava ICS — {city}: {len(found)} event(s)")
         except Exception as exc:
-            failures.append(f"PujaDeep ICS {url}: {exc}")
-            print(f"WARNING: ICS source failed ({url}): {exc}")
+            failures.append(f"PujaDeep Sri Vaishnava ICS {city} {url}: {exc}")
+            print(f"WARNING: Sri Vaishnava ICS failed ({city}, {url}): {exc}")
 
     for fetcher, label in (
         (fetch_andavan_events, "Srimad Andavan Ashramam"),
@@ -234,17 +259,17 @@ def fetch_all_calendar_events():
 
 
 def extract_parana_window(description):
-    # Accept a time range only when the feed explicitly supplies one.
+    text = re.sub(r"\\\\n", " ", description or "")
+    clock = r"(?:0?[1-9]|1[0-2]):[0-5]\\d\\s*(?:AM|PM)"
     patterns = [
-        r"(?i)parana[^0-9]{0,60}(\d{1,2}:\d{2}\s*(?:AM|PM)?)\s*(?:-|–|to)\s*(\d{1,2}:\d{2}\s*(?:AM|PM)?)",
-        r"(?i)(\d{1,2}:\d{2}\s*AM)\s*(?:-|–|to)\s*(\d{1,2}:\d{2}\s*PM)",
+        rf"(?i)parana[^0-9]{{0,100}}({clock})\\s*(?:-|–|—|to)\\s*({clock})",
+        rf"(?i)({clock})\\s*(?:-|–|—|to)\\s*({clock})",
     ]
     for pattern in patterns:
-        match = re.search(pattern, description)
+        match = re.search(pattern, text)
         if match:
             return f"{match.group(1).strip()} – {match.group(2).strip()} IST"
     return ""
-
 
 def load_events():
     # Collect every independent source. A failed source never suppresses a working one.
@@ -254,12 +279,17 @@ def load_events():
         event_date = event["ekadashi_date"]
         existing = by_date.get(event_date)
         if existing is None:
-            by_date[event_date] = {**event, "calendar_sources": [event["feed_source"]]}
+            by_date[event_date] = {**event, "calendar_sources": [event["feed_source"]], "parana_windows": {}}
+            existing = by_date[event_date]
         else:
             existing["calendar_sources"].append(event["feed_source"])
             if event.get("source_priority", 99) < existing.get("source_priority", 99):
                 sources = existing["calendar_sources"]
-                by_date[event_date] = {**event, "calendar_sources": sources}
+                windows = existing.get("parana_windows", {})
+                by_date[event_date] = {**event, "calendar_sources": sources, "parana_windows": windows}
+                existing = by_date[event_date]
+        if event.get("parana_city") and event.get("parana_window"):
+            existing.setdefault("parana_windows", {})[event["parana_city"]] = event["parana_window"]
 
     overrides = {e.get("ekadashi_date"): e for e in calendar.get("events", [])}
     merged = []
@@ -267,9 +297,13 @@ def load_events():
         override = overrides.get(event_date, {})
         merged_event = {**event, **override}
         merged_event["calendar_sources"] = sorted(set(event["calendar_sources"]))
-        merged_event["parana_window"] = (
-            override.get("parana_window") or extract_parana_window(event.get("description", ""))
-        )
+        merged_event["parana_windows"] = {
+            **event.get("parana_windows", {}),
+            **override.get("parana_windows", {}),
+        }
+        legacy_window = override.get("parana_window") or extract_parana_window(event.get("description", ""))
+        if legacy_window and not merged_event["parana_windows"]:
+            merged_event["parana_windows"]["Hyderabad"] = legacy_window
         merged.append(merged_event)
 
     # Reviewed local events remain available if every remote source is down or omits a date.
@@ -359,21 +393,22 @@ def build_posts(events):
                 )
                 posts.append((event_id, "katha", text))
 
-        if today == dwadashi and now.hour == 3:
-            window = event.get("parana_window", "").strip()
-            if window:
+        if today == dwadashi and now.hour in (3, 6):
+            windows = event.get("parana_windows", {})
+            if windows:
+                lines = [f"• **{city}:** {window}" for city, window in sorted(windows.items())]
                 text = (
                     f"🌿 **Sri Dwadashi Parana — {name}**\n\n"
-                    f"**Parana window: {window}**\n\n"
-                    "This is the Parana window from the configured "
-                    "Sri Vaishnava calendar sources. Please follow your "
-                    "Acharya's guidance. The 3:00 AM message is only "
-                    "a reminder; it is not the time to break the fast.\n\n"
+                    "**Verified city-wise Parana windows (IST):**\n"
+                    + "\n".join(lines)
+                    + "\n\nPlease observe Parana according to your own city, "
+                    "Sri Vaishnava calendar, and Acharya's guidance. "
+                    "The reminder time is not the time to break the fast.\n\n"
                     "*Sriman Narayana Tiruvadigale Sharanam!*"
                 )
                 posts.append((event_id, "parana", text))
             else:
-                print(f"Skipping Parana post for {event_id}: no verified time range in feed or calendar.json.")
+                print(f"Skipping Parana post for {event_id}: no verified city-specific time range was supplied.")
     return posts
 
 
