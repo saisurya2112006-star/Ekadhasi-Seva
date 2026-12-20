@@ -42,6 +42,7 @@ jobs:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
           DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
           EKADASHI_ICS_URL: ${{ vars.EKADASHI_ICS_URL }}
+          EKADASHI_ICS_URLS: ${{ vars.EKADASHI_ICS_URLS }}
           # Manual and push-triggered runs perform the real calendar check.
           TEST_MESSAGE: 'false'
         run: python bot.py
