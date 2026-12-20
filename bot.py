@@ -138,29 +138,32 @@ def fetch_ics_events(url, city):
             summary = unescape_ics(current.get("SUMMARY", ""))
             description = unescape_ics(current.get("DESCRIPTION", ""))
             combined = f"{summary} {description}"
-            match = re.search(r"(\\d{8})", current.get("DTSTART", ""))
+            match = re.search(r"(\d{8})", current.get("DTSTART", ""))
             if match:
                 event_date = datetime.strptime(match.group(1), "%Y%m%d").date()
-                is_parana = bool(re.search(r"(?i)\\bparana\\b|break (?:the )?(?:fast|mokshada)", combined))
-                if is_parana and is_ekadashi_name(combined):
+                is_parana_event = bool(re.search(
+                    r"(?i)^\s*(?:parana|break (?:the )?fast)\b", summary
+                ))
+                window = extract_parana_window(combined)
+                if is_parana_event and is_ekadashi_name(combined):
                     name_match = re.search(
-                        r"(?i)((?:Mokshada|Vaikuntha|Vaikunta|Utpanna|Saphala|Jaya|Vijaya|Amalaki|Papamochani|Papankusha|Rama|Nirjala|Yogini|Devshayani|Kamika|Apara|Varuthini|Mohini|Putrada|Shattila)[^,;\\n]{0,45}?Ekadashi)",
+                        r"(?i)((?:Mokshada|Vaikuntha|Vaikunta|Utpanna|Saphala|Jaya|Vijaya|Amalaki|Papamochani|Papankusha|Rama|Nirjala|Yogini|Devshayani|Kamika|Apara|Varuthini|Mohini|Putrada|Shattila)[^,;\n]{0,45}?Ekadashi)",
                         combined,
                     )
                     name = name_match.group(1).strip() if name_match else "Ekadashi"
-                    events.append({
-                        "id": f"{(event_date - timedelta(days=1)).isoformat()}-ekadashi",
-                        "name": name,
-                        "ekadashi_date": (event_date - timedelta(days=1)).isoformat(),
-                        "dwadashi_date": event_date.isoformat(),
-                        "description": combined,
-                        "feed_source": source,
-                        "source_priority": 0,
-                        "parana_city": city,
-                        "parana_window": extract_parana_window(combined),
-                    })
+                    event = make_calendar_event(
+                        event_date - timedelta(days=1), name, source, 0, combined
+                    )
+                    event["dwadashi_date"] = event_date.isoformat()
+                    event["parana_city"] = city
+                    event["parana_window"] = window
+                    events.append(event)
                 elif is_ekadashi_name(combined):
-                    events.append(make_calendar_event(event_date, summary or "Ekadashi", source, 0, description))
+                    event = make_calendar_event(event_date, summary or "Ekadashi", source, 0, description)
+                    if window:
+                        event["parana_city"] = city
+                        event["parana_window"] = window
+                    events.append(event)
             current = None
         elif current is not None and ":" in line:
             key, value = line.split(":", 1)
@@ -259,8 +262,8 @@ def fetch_all_calendar_events():
 
 
 def extract_parana_window(description):
-    text = re.sub(r"\\\\n", " ", description or "")
-    clock = r"(?:0?[1-9]|1[0-2]):[0-5]\\d\\s*(?:AM|PM)"
+    text = description or ""
+    clock = r"(?:0?[1-9]|1[0-2]):[0-5]\d\\s*(?:AM|PM)"
     patterns = [
         rf"(?i)parana[^0-9]{{0,100}}({clock})\\s*(?:-|–|—|to)\\s*({clock})",
         rf"(?i)({clock})\\s*(?:-|–|—|to)\\s*({clock})",
