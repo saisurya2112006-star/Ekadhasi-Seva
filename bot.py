@@ -16,10 +16,11 @@ CHANNEL_ID = int(os.environ["DISCORD_CHANNEL_ID"])
 # timeout, 403, or malformed response cannot stop the remaining sources.
 CITY_ICS_FEEDS = {
     "Hyderabad": "https://pujadeep.com/calendar/hyderabad-in-srivaishnava.ics",
-    "Visakhapatnam": "https://pujadeep.com/calendar/visakhapatnam-in-srivaishnava.ics",
     "Bengaluru": "https://pujadeep.com/calendar/bengaluru-srivaishnava.ics",
-    "Chennai": "https://pujadeep.com/calendar/chennai-in-srivaishnava.ics",
+    "Chennai": "https://pujadeep.com/calendar/chennai-srivaishnava.ics",
     "Ahmedabad": "https://pujadeep.com/calendar/ahmedabad-srivaishnava.ics",
+    "Bhopal": "https://pujadeep.com/calendar/bhopal-srivaishnava.ics",
+    "Surat": "https://pujadeep.com/calendar/surat-srivaishnava.ics",
 }
 if os.getenv("EKADASHI_ICS_URL", "").strip():
     CITY_ICS_FEEDS["Hyderabad"] = os.getenv("EKADASHI_ICS_URL").strip()
