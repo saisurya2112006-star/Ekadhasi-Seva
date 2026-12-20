@@ -10,7 +10,14 @@
       "ekadashi_date": "2026-12-20",
       "dwadashi_date": "2026-12-21",
       "katha_key": "Mokshada Ekadashi",
-      "description": "Reviewed Sri Vaishnava observance for 20 December 2026. Do not infer Parana timing from this entry."
+      "description": "Reviewed Sri Vaishnava observance for 20 December 2026. Do not infer Parana timing from this entry.",
+      "parana_windows": {
+        "Ahmedabad": "7:16 AM – 9:24 AM IST",
+        "Bengaluru": "6:36 AM – 8:53 AM IST",
+        "Chennai": "6:26 AM – 8:42 AM IST",
+        "Hyderabad": "6:41 AM – 8:54 AM IST",
+        "Visakhapatnam": "6:24 AM – 8:36 AM IST"
+      }
     }
   ],
   "sources": [
