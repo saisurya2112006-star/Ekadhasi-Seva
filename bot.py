@@ -265,7 +265,7 @@ def extract_parana_window(description):
     text = description or ""
     clock = r"(?:0?[1-9]|1[0-2]):[0-5]\d\s*(?:AM|PM)"
     patterns = [
-        rf"(?i)parana[^0-9]{{0,100}}({clock})\\s*(?:-|–|—|to)\\s*({clock})",
+        rf"(?i)parana[^0-9]{{0,100}}({clock})\s*(?:-|–|—|to)\\s*({clock})",
         rf"(?i)({clock})\\s*(?:-|–|—|to)\\s*({clock})",
     ]
     for pattern in patterns:
