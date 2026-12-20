@@ -110,6 +110,15 @@ def is_ekadashi_name(name):
     return "ekadashi" in lowered or "ekadasi" in lowered
 
 
+def is_parana_title(name):
+    # A Dwadashi Parana notice may mention "Ekadashi" in its description/title.
+    # It must never be mistaken for a new Ekadashi observance.
+    return bool(re.search(
+        r"(?i)\\bparana\\b|break (?:the )?(?:ekadashi )?fast|break the mokshada ekadashi fast",
+        name or "",
+    ))
+
+
 def make_calendar_event(event_date, name, source, priority, description=""):
     return {
         "id": f"{event_date.isoformat()}-ekadashi",
@@ -190,7 +199,7 @@ def fetch_andavan_events(today):
         if previous_month is not None and month < previous_month:
             year += 1
         previous_month = month
-        if is_ekadashi_name(title):
+        if is_ekadashi_name(title) and not is_parana_title(title):
             event_date = date(year, month, day)
             if today - timedelta(days=2) <= event_date <= today + timedelta(days=400):
                 events.append(make_calendar_event(event_date, title, CALENDAR_SOURCES[0]["name"], 1))
@@ -212,7 +221,7 @@ def fetch_sangha_events(today):
         event_date = date(int(match.group(3)), MONTH_NUMBERS[match.group(2).lower()], int(match.group(1)))
         title = next((candidate for candidate in lines[index + 1:index + 4]
                       if len(candidate) < 100), "")
-        if title and is_ekadashi_name(title) and today - timedelta(days=2) <= event_date <= today + timedelta(days=400):
+        if title and is_ekadashi_name(title) and not is_parana_title(title) and today - timedelta(days=2) <= event_date <= today + timedelta(days=400):
             events.append(make_calendar_event(event_date, title, CALENDAR_SOURCES[1]["name"], 2))
     return events
 
